@@ -17,6 +17,10 @@ public class HomePage3 extends javax.swing.JFrame {
     public HomePage3() {
         initComponents();
     }
+     public HomePage3(String username) {
+        initComponents();
+        jLabel4.setText(username);
+     }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -27,15 +31,22 @@ public class HomePage3 extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+
+        jLabel2.setText("jLabel2");
+
+        jLabel3.setText("jLabel3");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(1370, 768));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton1.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
@@ -45,7 +56,7 @@ public class HomePage3 extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 170, -1, -1));
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 280, 240, 50));
 
         jButton2.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton2.setText("New Game");
@@ -54,27 +65,32 @@ public class HomePage3 extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 210, 120, -1));
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1150, 350, 160, 50));
 
         jButton3.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton3.setText("Settings");
-        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 290, -1, -1));
+        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 490, 200, 50));
 
         jButton4.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton4.setText("Help");
-        getContentPane().add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 370, -1, -1));
+        getContentPane().add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1210, 630, 100, 50));
 
         jButton5.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton5.setText("Leaderboard");
-        getContentPane().add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 250, -1, -1));
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1120, 420, 190, 50));
 
         jButton6.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton6.setText("Rewards");
-        getContentPane().add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 330, -1, -1));
+        getContentPane().add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1170, 560, 140, 50));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Student\\Pictures\\6.PNG")); // NOI18N
-        jLabel1.setText("jLabel1");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 770, -1));
+        jLabel4.setFont(new java.awt.Font("Baskerville Old Face", 1, 48)); // NOI18N
+        jLabel4.setText("jLabel4");
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 190, 50));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -89,6 +105,10 @@ public class HomePage3 extends javax.swing.JFrame {
             home.show();
                // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+       
+    }//GEN-LAST:event_jButton5ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -132,6 +152,8 @@ public class HomePage3 extends javax.swing.JFrame {
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     // End of variables declaration//GEN-END:variables
 }

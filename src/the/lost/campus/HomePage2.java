@@ -17,12 +17,17 @@ import javax.swing.JOptionPane;
  * @author Student
  */
 public class HomePage2 extends javax.swing.JFrame {
-
+private String username;
     /**
      * Creates new form HomePage2
      */
-    public HomePage2() {
+    public HomePage2(String username) {
         initComponents();
+        this.username = username;
+        welcomeLabel.setText("Welcome," + username + "!");
+    }
+    public HomePage2(){
+         initComponents();
     }
 
     /**
@@ -35,9 +40,10 @@ public class HomePage2 extends javax.swing.JFrame {
     private void initComponents() {
 
         jButton1 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
+        welcomeLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(1370, 768));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton1.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
@@ -47,11 +53,11 @@ public class HomePage2 extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 350, 130, -1));
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 350, 210, 50));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\Student\\Pictures\\5.PNG")); // NOI18N
-        jLabel2.setText("jLabel2");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 780, -1));
+        welcomeLabel.setFont(new java.awt.Font("Baskerville Old Face", 1, 48)); // NOI18N
+        welcomeLabel.setText("Welcome,Rickban!");
+        getContentPane().add(welcomeLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 280, 430, 50));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -62,15 +68,8 @@ try{
          Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/thelostcampus?","root","");
           Statement stmt = con.createStatement();
        
-      
-         
-        
-        
-        
-        
-       
             dispose();
-            HomePage3 home = new HomePage3();
+            HomePage3 home = new HomePage3(username);
             home.show();
        
             
@@ -119,6 +118,6 @@ try{
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel welcomeLabel;
     // End of variables declaration//GEN-END:variables
 }

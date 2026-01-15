@@ -44,13 +44,11 @@ public class HomePage1 extends javax.swing.JFrame {
         PW = new javax.swing.JTextField();
         UN = new javax.swing.JTextField();
         jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
 
         jLabel4.setText("jLabel4");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(1370, 768));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton1.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
@@ -60,7 +58,7 @@ public class HomePage1 extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 280, -1, -1));
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 390, 90, 30));
 
         jButton2.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton2.setText("Cancel");
@@ -69,17 +67,17 @@ public class HomePage1 extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 280, -1, -1));
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 390, 100, 30));
 
-        jLabel1.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("DialogInput", 1, 24)); // NOI18N
         jLabel1.setText("Username");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 140, -1, -1));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 260, 120, -1));
 
-        jLabel3.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("DialogInput", 1, 24)); // NOI18N
         jLabel3.setText("Password");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 200, -1, -1));
-        getContentPane().add(PW, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 200, 100, -1));
-        getContentPane().add(UN, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 140, 100, -1));
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 310, -1, -1));
+        getContentPane().add(PW, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 310, 130, 30));
+        getContentPane().add(UN, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 260, 130, 30));
 
         jButton3.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton3.setText("Register");
@@ -88,17 +86,7 @@ public class HomePage1 extends javax.swing.JFrame {
                 jButton3ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 70, -1, -1));
-
-        jButton4.setText("jButton4");
-        getContentPane().add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 70, -1, -1));
-
-        jButton5.setText("jButton5");
-        getContentPane().add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 70, -1, -1));
-
-        jLabel2.setIcon(new javax.swing.ImageIcon("C:\\Users\\Student\\Pictures\\6.PNG")); // NOI18N
-        jLabel2.setText("jLabel2");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 770, -1));
+        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 390, 110, 30));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -118,7 +106,7 @@ public class HomePage1 extends javax.swing.JFrame {
         
         if(rs.next()){
             dispose();
-            HomePage2 home = new HomePage2();
+            HomePage2 home = new HomePage2(username);
             home.show();
         }else
             JOptionPane.showMessageDialog(this,"username or password is incorrect");
@@ -148,7 +136,7 @@ try{
                 
     }catch (SQLException | HeadlessException e){
         JOptionPane.showMessageDialog(null, e);
-    }        // TODO add your handling code here:
+    }        // TODO add your handling code here:0.
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -197,10 +185,7 @@ try{
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     // End of variables declaration//GEN-END:variables
