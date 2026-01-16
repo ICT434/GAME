@@ -39,16 +39,17 @@ public class HomePage1 extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        PW = new javax.swing.JTextField();
         UN = new javax.swing.JTextField();
         jButton3 = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        PW1 = new javax.swing.JPasswordField();
+        jLabel7 = new javax.swing.JLabel();
 
         jLabel4.setText("jLabel4");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1370, 768));
+        setPreferredSize(new java.awt.Dimension(400, 500));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jButton1.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
@@ -58,7 +59,7 @@ public class HomePage1 extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 390, 90, 30));
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 300, 90, 30));
 
         jButton2.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton2.setText("Cancel");
@@ -67,17 +68,14 @@ public class HomePage1 extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 390, 100, 30));
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 300, 100, 30));
 
-        jLabel1.setFont(new java.awt.Font("DialogInput", 1, 24)); // NOI18N
-        jLabel1.setText("Username");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 260, 120, -1));
-
-        jLabel3.setFont(new java.awt.Font("DialogInput", 1, 24)); // NOI18N
-        jLabel3.setText("Password");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 310, -1, -1));
-        getContentPane().add(PW, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 310, 130, 30));
-        getContentPane().add(UN, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 260, 130, 30));
+        UN.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UNActionPerformed(evt);
+            }
+        });
+        getContentPane().add(UN, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 180, 130, 30));
 
         jButton3.setFont(new java.awt.Font("Felix Titling", 1, 12)); // NOI18N
         jButton3.setText("Register");
@@ -86,62 +84,76 @@ public class HomePage1 extends javax.swing.JFrame {
                 jButton3ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 390, 110, 30));
+        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 360, 110, 30));
+
+        jLabel8.setFont(new java.awt.Font("DialogInput", 1, 24)); // NOI18N
+        jLabel8.setText("Username");
+        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 170, 120, -1));
+
+        jLabel9.setFont(new java.awt.Font("DialogInput", 1, 24)); // NOI18N
+        jLabel9.setText("Password");
+        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 230, -1, -1));
+        getContentPane().add(PW1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 230, 130, 30));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/the/lost/campus/Untitled design.jpg"))); // NOI18N
+        jLabel7.setText("jLabel7");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(-310, -20, 720, 1350));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-   try{
-         Class.forName("com.mysql.jdbc.Driver");
-         Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/thelostcampus?","root","");
-          Statement stmt = con.createStatement();
-         String username = UN.getText();
-        String password = PW.getText();
-      
-         
-        
-        String sql = "SELECT * FROM `login` WHERE Username = '" + username+ "' and Password ='" + password +"'";
-        java.sql.ResultSet rs = stmt.executeQuery(sql);
-        
-        if(rs.next()){
-            dispose();
-            HomePage2 home = new HomePage2(username);
-            home.show();
-        }else
-            JOptionPane.showMessageDialog(this,"username or password is incorrect");
-        UN.setText("");
-        PW.setText("");
-        con.close();  
-     }catch(HeadlessException | ClassNotFoundException | SQLException e){
-             System.out.println(e.getMessage());
-
-     }
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-try{
-        String sql = "INSERT INTO `login` "
-       +  "       (`Username`, `Password`) "
-                + "VALUES (?,?)";
-         Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/thelostcampus?","root","");
-        PreparedStatement pst = con.prepareStatement(sql);
-                
-                pst.setString(1,UN.getText());
-                pst.setString(2,PW.getText());
-             
-                
-                pst.executeUpdate();
-                JOptionPane.showMessageDialog(null,"Registered Successfully");
-                
-    }catch (SQLException | HeadlessException e){
-        JOptionPane.showMessageDialog(null, e);
-    }        // TODO add your handling code here:0.
-    }//GEN-LAST:event_jButton3ActionPerformed
-
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
               System.exit(0);
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        try{
+            String sql = "INSERT INTO `login` "
+            +  "       (`Username`, `Password`) "
+            + "VALUES (?,?)";
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/thelostcampus?","root","");
+            PreparedStatement pst = con.prepareStatement(sql);
+
+            pst.setString(1,UN.getText());
+            pst.setString(2,PW1.getText());
+
+            pst.executeUpdate();
+            JOptionPane.showMessageDialog(null,"Registered Successfully");
+
+        }catch (SQLException | HeadlessException e){
+            JOptionPane.showMessageDialog(null, e);
+        }        // TODO add your handling code here:0.
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        try{
+            Class.forName("com.mysql.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/thelostcampus?","root","");
+            Statement stmt = con.createStatement();
+            String username = UN.getText();
+            String password = PW1.getText();
+
+            String sql = "SELECT * FROM `login` WHERE Username = '" + username+ "' and Password ='" + password +"'";
+            java.sql.ResultSet rs = stmt.executeQuery(sql);
+
+            if(rs.next()){
+                dispose();
+                HomePage2 home = new HomePage2(username);
+                home.show();
+            }else
+            JOptionPane.showMessageDialog(this,"username or password is incorrect");
+            UN.setText("");
+            PW1.setText("");
+            con.close();
+        }catch(HeadlessException | ClassNotFoundException | SQLException e){
+            System.out.println(e.getMessage());
+
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void UNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -180,13 +192,14 @@ try{
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextField PW;
+    private javax.swing.JPasswordField PW1;
     private javax.swing.JTextField UN;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     // End of variables declaration//GEN-END:variables
 }

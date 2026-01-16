@@ -12,14 +12,14 @@ import java.util.Random;
 
 public class GAMESAMPLE extends JFrame {
     public GAMESAMPLE() {
-        super("2D Educational Decision Game");
-        setSize(1370, 768);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    super("2D Educational Decision Game");
+    setSize(1370, 768);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        String username = JOptionPane.showInputDialog(this, "Enter your username:");
-        String[] subjects = {"Math", "Research", "Science", "Oral Communication", "Pagbasa"};
-String subject = (String) JOptionPane.showInputDialog(
-        this,
+    String username = JOptionPane.showInputDialog(this, "Enter your username:");
+    String[] subjects = {"Math", "Research", "Science", "Oral Communication", "Pagbasa"};
+    String subject = (String) JOptionPane.showInputDialog(
+    this,
         "Choose your subject:",
         "Subject Selection",
         JOptionPane.QUESTION_MESSAGE,
@@ -30,14 +30,10 @@ String subject = (String) JOptionPane.showInputDialog(
 
 GamePanel panel = new GamePanel(username, subject);
 setContentPane(panel);
-
-        setContentPane(panel);
-
-        setLocationRelativeTo(null);
-        setVisible(true);
-
-        JOptionPane.showMessageDialog(this, "If you got the wrong answer your timer -3 seconds!");
-        JOptionPane.showMessageDialog(this, "Avoid obstacles (-5 seconds). Good Luck!");
+setLocationRelativeTo(null);
+setVisible(true);
+ JOptionPane.showMessageDialog(this, "If you got the wrong answer your timer -3 seconds!");
+ JOptionPane.showMessageDialog(this, "Avoid obstacles (-5 seconds). Good Luck!");
     }
 
     public static void main(String[] args) {
